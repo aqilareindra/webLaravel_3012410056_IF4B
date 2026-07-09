@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Post;
 
 class PostController extends Controller
 {
@@ -10,9 +11,13 @@ class PostController extends Controller
      * Display a listing of the resource.
      */
     public function index()
-    {
-        return view('index');
-    }
+{
+    $posts = Post::where('published', 'yes')
+                ->orderBy('created_at', 'desc')
+                ->get();
+
+    return view('index', compact('posts'));
+}
 
     /**
      * Show the form for creating a new resource.
