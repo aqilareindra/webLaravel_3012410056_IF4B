@@ -11,59 +11,64 @@ class PostController extends Controller
      * Display a listing of the resource.
      */
     public function index()
-{
-    $posts = Post::where('published', 'yes')
-                ->orderBy('created_at', 'desc')
-                ->get();
+    {
+        $posts = Post::where('published', 'yes')
+            ->orderBy('created_at', 'desc')
+            ->get();
 
-    return view('index', compact('posts'));
-}
+        return view('index', compact('posts'));
+    }
 
     /**
      * Show the form for creating a new resource.
      */
     public function create()
     {
-        //
+        return view('post.create');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        //
+        Post::create([
+            'title' => $request->title,
+            'content' => $request->content,
+            'publisher' => $request->publisher,
+            'published' => 'yes'
+        ]);
+
+        return redirect()->route('post.index');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+    public function show($id)
     {
-        //
+        $post = Post::findOrFail($id);
+        return view('post.show', compact('post'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
+    public function edit($id)
     {
-        //
+        $post = Post::findOrFail($id);
+        return view('post.edit', compact('post'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
+    public function update(Request $request, $id)
     {
-        //
+        $post = Post::findOrFail($id);
+
+        $post->update([
+            'title' => $request->title,
+            'content' => $request->content,
+            'publisher' => $request->publisher,
+        ]);
+
+        return redirect()->route('post.index');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
+    public function destroy($id)
     {
-        //
+        $post = Post::findOrFail($id);
+        $post->delete();
+
+        return redirect()->route('post.index');
     }
 }
